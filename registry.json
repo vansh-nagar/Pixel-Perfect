@@ -1349,6 +1349,71 @@
           "target": "components/pixel-perfect/ridgeline-background.tsx"
         }
       ]
+    },
+    {
+      "name": "postage-stamp",
+      "description": "A perforated postage stamp with a halftone print, on an orange field of faint looping ribbons.",
+      "type": "registry:block",
+      "dependencies": [
+        "@gsap/react",
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/postage-stamp.tsx",
+          "target": "components/pixel-perfect/postage-stamp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "phone-showcase",
+      "description": "A 3D phone showcase: feature pills that turn and zoom the phone to each part, finish swatches, and drag to spin.",
+      "type": "registry:block",
+      "dependencies": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "gsap",
+        "motion",
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/phone-showcase.tsx",
+          "target": "components/pixel-perfect/phone-showcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drift-spiral",
+      "description": "A sideways spiral of images and videos that drifts left to right forever: cards turn around a horizontal helix, curl, bow as you scroll, and darken and zoom on hover.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/drift-spiral.tsx",
+          "target": "components/pixel-perfect/drift-spiral.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shelf-gallery",
+      "description": "A draggable WebGL card shelf: cards share a centre line, grow toward the middle of the view, turn and fade to grey at the edges, and lean like paper when flung.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/shelf-gallery.tsx",
+          "target": "components/pixel-perfect/shelf-gallery.tsx"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Repeated text gliding endlessly around a curved SVG path, looped seamlessly with a GSAP timeline — a take on Olivier Larose's text-along-path.
+ * Repeated text gliding endlessly along a thick blue band, looped seamlessly with a GSAP timeline — a take on Olivier Larose's text-along-path.
  */
 
 import { useEffect, useRef } from "react";
@@ -39,15 +39,21 @@ const Page = () => {
 
   return (
     <div className="grid h-full w-full place-items-center">
-      <svg viewBox="0 0 250 90" className="w-full text-foreground">
-        {/* Invisible guide: only defines the curve the text rides on. */}
+      {/* Extra room around the curve so the band's thickness isn't clipped. */}
+      <svg viewBox="0 10 250 88" className="w-full overflow-visible">
+        {/* The curve doubles as the band: stroked thick and blue, text centred on it. */}
         <path
           id="text-along-path-curve"
           fill="none"
-          stroke="none"
+          stroke="#2f6fd6"
+          strokeWidth={11}
           d="m0,88.5c61.37,0,61.5-68,126.5-68,58,0,51,68,123,68"
         />
-        <text fill="currentColor" className="text-[6px] uppercase">
+        <text
+          fill="white"
+          dominantBaseline="central"
+          className="text-[6px] font-bold uppercase"
+        >
           {Array.from({ length: COPIES }).map((_, i) => (
             <textPath
               key={i}

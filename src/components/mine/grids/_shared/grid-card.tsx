@@ -19,6 +19,7 @@ export function GridCard({
   fill = false,
   guides = false,
   spinOnHover = false,
+  bare = false,
 }: {
   name: string;
   description?: string;
@@ -35,6 +36,8 @@ export function GridCard({
   /** Centre circle and crosshair guides behind the component. */
   guides?: boolean;
   spinOnHover?: boolean;
+  /** Label and Copy in white, for components with a bright or saturated surface. */
+  bare?: boolean;
 }) {
   return (
     <div
@@ -66,12 +69,17 @@ export function GridCard({
       <div
         className={cn(
           "pointer-events-none absolute bottom-1.5 left-1.5 z-40 p-0.5 leading-tight",
-          fill && "bg-background/90 px-1",
+          bare && "text-white",
         )}
       >
         <p className="text-xs">{name}</p>
         {description && (
-          <p className="text-[8px] leading-snug text-muted-foreground">
+          <p
+            className={cn(
+              "text-[8px] leading-snug",
+              bare ? "text-white/75" : "text-muted-foreground",
+            )}
+          >
             {description}
           </p>
         )}
@@ -79,8 +87,15 @@ export function GridCard({
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-40 grid h-full grid-cols-[1fr_auto] grid-rows-[auto_1fr] gap-2">
         <div className="border-t border-dashed" />
-        <div className={cn("pointer-events-auto", fill && "bg-background")}>
-          <CopyDropdown registryName={registryName} />
+        <div className="pointer-events-auto">
+          <CopyDropdown
+            registryName={registryName}
+            className={
+              bare
+                ? "border-white/50 bg-transparent text-white hover:bg-white/15 hover:text-white dark:bg-transparent"
+                : ""
+            }
+          />
         </div>
         <div />
         <div className="-mr-[0.5px] h-full border-r border-dashed" />

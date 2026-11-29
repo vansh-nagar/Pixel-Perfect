@@ -75,6 +75,22 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
       "Custom cursors and mouse followers for React — trailing blobs, magnetic dots, image reveals and physics-driven pointers that give a site personality. Copy the component, plug in your content.",
     source: { type: "registry", folder: "mouse-follower" },
   },
+  {
+    slug: "random",
+    name: "Random",
+    title: "Random React Components",
+    description:
+      "Experiments that don't fit a single category — one-off interactions, odd effects and playground leftovers worth keeping. Copy the source and remix it.",
+    source: { type: "registry", folder: "random" },
+  },
+  {
+    slug: "transitions",
+    name: "Transitions",
+    title: "React Transition Components",
+    description:
+      "Page and element transitions for React — reveals, wipes and handoffs between states, built with GSAP and Motion. Copy the source and drop it into your app.",
+    source: { type: "registry", folder: "transitions" },
+  },
 
 ];
 

@@ -24,6 +24,8 @@ const PAGES = [
   { href: "/playground/10", name: "Particle social buttons" },
   { href: "/playground/11", name: "Particle chart" },
   { href: "/playground/12", name: "Laptop chart" },
+  { href: "/playground/13", name: "Media viewer" },
+  { href: "/playground/14", name: "Phone ring (local model)" },
 ];
 
 export function PlaygroundPager() {

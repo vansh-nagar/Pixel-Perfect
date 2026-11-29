@@ -19,7 +19,7 @@ export const GsapStaggerGridArr: GridItem[] = [
   {
     name: "Text Along Path",
     description:
-      "Repeated text glides endlessly around a curved SVG path, looped seamlessly with a GSAP timeline.",
+      "Repeated text glides endlessly along a thick blue band, looped seamlessly with a GSAP timeline.",
     component: <TextAlongPath />,
     registryName: "text-along-path",
     span: 2,

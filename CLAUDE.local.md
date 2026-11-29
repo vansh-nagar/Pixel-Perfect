@@ -36,6 +36,8 @@ tell which category, or the animation needs a name I haven't given):
    |---|---|---|
    | **GSAP** (`gsap`, `@gsap/react`) | `registry/new-york/gsap/` | [src/components/mine/grids/gsap-grid.tsx](src/components/mine/grids/gsap-grid.tsx) |
    | **Motion / Framer Motion** (`motion`, `framer-motion`) | `registry/new-york/motion-framer/` | [src/components/mine/grids/motion-animations-grid.tsx](src/components/mine/grids/motion-animations-grid.tsx) |
+   | Page / element transitions (when I say "transitions") | `registry/new-york/transitions/` | [src/components/mine/grids/transitions-grid.tsx](src/components/mine/grids/transitions-grid.tsx) |
+   | Doesn't fit any category (only when I say "random") | `registry/new-york/random/` | [src/components/mine/grids/random-grid.tsx](src/components/mine/grids/random-grid.tsx) |
    | SVG / text / buttons / etc. | matching `registry/new-york/<cat>/` | matching `*-grid.tsx` |
 
    If unsure which category, ask me — don't guess.

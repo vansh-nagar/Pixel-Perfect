@@ -12,6 +12,8 @@ import SparkleGridBackground from "../../../../registry/new-york/backgrounds/spa
 import PixelMapBackground from "../../../../registry/new-york/backgrounds/pixel-map-background";
 import GlyphBlocksBackground from "../../../../registry/new-york/backgrounds/glyph-blocks-background";
 import CheckerBlocksBackground from "../../../../registry/new-york/backgrounds/checker-blocks-background";
+import NoiseOverlay from "../../../../registry/new-york/backgrounds/noise-overlay";
+import FocusGlowBackground from "../../../../registry/new-york/backgrounds/focus-glow-background";
 
 type BackgroundItem = {
   name: string;
@@ -81,6 +83,26 @@ export const BackgroudArr: BackgroundItem[] = [
     description: "A red-and-white poster grid of blocks, rings and checkers that glitch through finer checkers as they change; hover to reshuffle.",
     component: <CheckerBlocksBackground />,
     registryName: "checker-blocks-background",
+  },
+  {
+    name: "Noise Overlay",
+    description: "Film grain that flickers over the whole page: a random noise tile jumping 12 times a second, blended in soft light.",
+    // Demo: dark glows so the grain reads; in an app it sits fixed over the viewport.
+    component: (
+      <div className="relative size-full overflow-hidden bg-[#111]">
+        <div className="absolute left-[18%] top-1/2 size-[38%] -translate-y-1/2 rounded-full bg-[#f5c400] blur-2xl opacity-70" />
+        <div className="absolute left-[38%] top-1/2 size-[38%] -translate-y-1/2 rounded-full bg-[#ef3b2d] blur-2xl opacity-70" />
+        <div className="absolute left-[58%] top-1/2 size-[30%] -translate-y-1/2 rounded-full bg-[#2b59ff] blur-2xl opacity-70" />
+        <NoiseOverlay fixed={false} opacity={0.4} />
+      </div>
+    ),
+    registryName: "noise-overlay",
+  },
+  {
+    name: "Focus Glow Background",
+    description: "A blurred blue dome rises behind the headline; scroll or drag and the sans lines blur out while the italic stays sharp.",
+    component: <FocusGlowBackground />,
+    registryName: "focus-glow-background",
   },
 ];
 

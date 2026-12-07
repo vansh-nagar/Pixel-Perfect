@@ -26,6 +26,7 @@ const PAGES = [
   { href: "/playground/12", name: "Laptop chart" },
   { href: "/playground/13", name: "Media viewer" },
   { href: "/playground/14", name: "Phone ring (local model)" },
+  { href: "/playground/15", name: "Coin tiles" },
 ];
 
 export function PlaygroundPager() {

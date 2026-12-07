@@ -1414,6 +1414,165 @@
           "target": "components/pixel-perfect/shelf-gallery.tsx"
         }
       ]
+    },
+    {
+      "name": "noise-overlay",
+      "description": "Animated film grain that flickers over the whole page, or over one container.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/backgrounds/noise-overlay.tsx",
+          "target": "components/pixel-perfect/noise-overlay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-wheel",
+      "description": "A list of names on a 3D drum: wheel, drag or arrow keys roll it, the centred name turns solid while the rest fade and stretch away in perspective, and tick rulers on both edges track progress.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/name-wheel.tsx",
+          "target": "components/pixel-perfect/name-wheel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "type-lens-follower",
+      "description": "A huge variable-weight headline whose letters thin or thicken as the cursor nears, while a tilting square of illustrations and a caption chase the pointer on a GSAP quickTo.",
+      "type": "registry:block",
+      "dependencies": [
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/type-lens-follower.tsx",
+          "target": "components/pixel-perfect/type-lens-follower.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-rally",
+      "description": "A tennis-pong mini-game printed in two risograph inks: rally a CPU that reacts a beat late, first to five wins.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/ink-rally.tsx",
+          "target": "components/pixel-perfect/ink-rally.tsx"
+        }
+      ]
+    },
+    {
+      "name": "layered-wipe-gallery",
+      "description": "An image gallery that swaps photos with a train of nested colour blocks sweeping in from one corner, the new photo riding in last.",
+      "type": "registry:block",
+      "dependencies": [
+        "@gsap/react",
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/transitions/layered-wipe-gallery.tsx",
+          "target": "components/pixel-perfect/layered-wipe-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "focus-glow-background",
+      "description": "A blurred sky-blue dome that rises behind a white headline and tints the box, scrubbed by wheel or drag, with the sans lines blurring out so the italic line stays in focus.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/backgrounds/focus-glow-background.tsx",
+          "target": "components/pixel-perfect/focus-glow-background.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-lens",
+      "description": "A photo run through drifting gradient maps, with crop-marked windows that re-render the same spot as dither, halftone, pixel, mono and x-ray, snapping to a pixel grid as they reshuffle, plus a lens that follows the cursor.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/pixel-lens.tsx",
+          "target": "components/pixel-perfect/pixel-lens.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elevation-loader",
+      "description": "A drafting-table loader: an observatory elevation draws itself line by line while a red progress line fills to 100%, then splits open to reveal the finished drawing, with a crosshair that reads out pointer coordinates.",
+      "type": "registry:block",
+      "dependencies": [
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/elevation-loader.tsx",
+          "target": "components/pixel-perfect/elevation-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-specimen",
+      "description": "A type-specimen wheel for icons: giant icons ride an arc with sheared neighbours cropped at the edges; wheel, drag, arrow keys or hovering the icon index below spin it.",
+      "type": "registry:block",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/icon-specimen.tsx",
+          "target": "components/pixel-perfect/icon-specimen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-trail-reveal",
+      "description": "The cursor drags a fluid ink trail across a giant wordmark, and where the ink crosses the letters they flip to a photo.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/ink-trail-reveal.tsx",
+          "target": "components/pixel-perfect/ink-trail-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fluid-smear",
+      "description": "The cursor pushes an invisible fluid across a photo, smearing it along the stroke with a faint spectral fringe on fast swipes.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/fluid-smear.tsx",
+          "target": "components/pixel-perfect/fluid-smear.tsx"
+        }
+      ]
     }
   ]
 }

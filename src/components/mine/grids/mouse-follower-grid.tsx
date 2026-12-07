@@ -8,6 +8,9 @@ import DitherCursorTrail from "../../../../registry/new-york/mouse-follower/dith
 import PixelDisplaceField from "../../../../registry/new-york/mouse-follower/pixel-displace-field";
 import PixelCursorTrail from "../../../../registry/new-york/mouse-follower/pixel-cursor-trail";
 import MotionTrailClassic from "../../../../registry/new-york/mouse-follower/motion-trail-classic";
+import TypeLensFollower from "../../../../registry/new-york/mouse-follower/type-lens-follower";
+import InkTrailReveal from "../../../../registry/new-york/mouse-follower/ink-trail-reveal";
+import FluidSmear from "../../../../registry/new-york/mouse-follower/fluid-smear";
 import IconFall from "@/components/rune-landing/icon-fall";
 import { useInfiniteItems } from "@/hooks/use-infinite-items";
 
@@ -61,6 +64,27 @@ export const MouseFollowerArr = [
       <DitherCursorTrail color="#818cf8" opacity={0.3} radius={0.075} />
     ),
     registryName: "dither-cursor-trail",
+  },
+  {
+    name: "Type Lens Follower",
+    description:
+      "A tilting square of photos chases the cursor while the headline's letters thin or thicken as it passes.",
+    component: <TypeLensFollower />,
+    registryName: "type-lens-follower",
+  },
+  {
+    name: "Ink Trail Reveal",
+    description:
+      "The cursor drags a fluid ink trail across a giant wordmark, and the letters it crosses flip to a photo.",
+    component: <InkTrailReveal />,
+    registryName: "ink-trail-reveal",
+  },
+  {
+    name: "Fluid Smear",
+    description:
+      "The cursor pushes an invisible fluid across a photo, smearing it along the stroke with a faint spectral fringe on fast swipes.",
+    component: <FluidSmear />,
+    registryName: "fluid-smear",
   },
 ];
 

@@ -61,7 +61,7 @@ export const MouseFollowerArr = [
     description:
       "A pale blue pixel cloud follows the pointer and softly fades at rest.",
     component: (
-      <DitherCursorTrail color="#818cf8" opacity={0.3} radius={0.075} />
+      <DitherCursorTrail color="#6366f1" opacity={1} radius={0.075} />
     ),
     registryName: "dither-cursor-trail",
   },

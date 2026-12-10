@@ -11,11 +11,11 @@ const GooeyButton = () => {
     <div>
       <GooeyFilter />
       <div
-        className=" inset-0 flex items-center justify-center"
+        className="relative flex items-center justify-center"
         style={{ filter: "url(#goo-effect)", zIndex: 1 }}
       >
         <motion.button
-          className="h-15 px-20 bg-orange-500 rounded-full flex items-center justify-center text-white"
+          className="h-12 px-10 bg-orange-500 rounded-full flex items-center justify-center text-white"
           initial={{ scale: 1 }}
           animate={hovered ? { scale: 1.08 } : { scale: 1 }}
           transition={{ type: "spring", bounce: 0.35, duration: 0.5 }}
@@ -24,9 +24,10 @@ const GooeyButton = () => {
         </motion.button>
         <motion.div
           drag
-          className=" border absolute  w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center"
-          initial={{ scale: 1 }}
-          animate={{ scale: 1.4, x: 135 }}
+          dragSnapToOrigin
+          className="size-12 shrink-0 bg-orange-500 rounded-full flex items-center justify-center"
+          initial={{ scale: 0.6, x: -48 }}
+          animate={{ scale: 1, x: -4 }}
           transition={{ type: "tween", ease: [0.5, 0, 0, 1], duration: 1 }}
         >
           <Plus color="#fff" size={24} />

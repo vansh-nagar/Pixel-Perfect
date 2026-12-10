@@ -100,7 +100,7 @@ export const BackgroudArr: BackgroundItem[] = [
   },
   {
     name: "Focus Glow Background",
-    description: "A blurred blue dome rises behind the headline; scroll or drag and the sans lines blur out while the italic stays sharp.",
+    description: "A blurred blue dome rises from the bottom, floods the box, then sinks again on a slow loop.",
     component: <FocusGlowBackground />,
     registryName: "focus-glow-background",
   },

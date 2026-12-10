@@ -29,6 +29,7 @@ const ColorFlairButton = () => {
       const flairs = Array.from(
         button.querySelectorAll<HTMLElement>(".flair"),
       );
+      const label = button.querySelector<HTMLElement>(".flair-label");
 
       gsap.set(flairs, { xPercent: -50, yPercent: -50, scale: 0 });
 
@@ -37,8 +38,6 @@ const ColorFlairButton = () => {
         return {
           x: gsap.quickTo(f, "x", { duration, ease: "power3" }),
           y: gsap.quickTo(f, "y", { duration, ease: "power3" }),
-          xSet: gsap.quickSetter(f, "x", "px"),
-          ySet: gsap.quickSetter(f, "y", "px"),
         };
       });
 
@@ -49,17 +48,24 @@ const ColorFlairButton = () => {
 
       const onEnter = (e: MouseEvent) => {
         const { x, y } = getXY(e);
+        // quickTo(value, start) jumps the running tween to the entry point, so a
+        // half-finished trail from the last hover can't drag a circle back.
         move.forEach((m) => {
-          m.xSet(x); // teleport every circle to the entry point...
-          m.ySet(y);
+          m.x(x, x);
+          m.y(y, y);
         });
+        // Kill every pending scale tween (incl. staggered ones not started yet)
+        // so a quick re-hover never gets shrunk by the previous exit.
+        gsap.killTweensOf(flairs, "scale");
         gsap.to(flairs, {
           scale: 1,
           duration: 0.4,
           ease: "power3.out",
           stagger: 0.08,
-          overwrite: "auto",
         });
+        // Ink switches once the circles have covered the label, not on raw :hover,
+        // so the label never goes dark on a dark background.
+        if (label) gsap.to(label, { color: "#0a0a0a", duration: 0.25, delay: 0.1, overwrite: true });
       };
 
       const onMove = (e: MouseEvent) => {
@@ -76,13 +82,23 @@ const ColorFlairButton = () => {
           m.x(x);
           m.y(y);
         });
+        gsap.killTweensOf(flairs, "scale");
         gsap.to(flairs, {
           scale: 0,
           duration: 0.35,
           ease: "power3.out",
           stagger: { each: 0.07, from: "end" },
-          overwrite: "auto",
         });
+        // Fade back to the anchor's own (theme) colour, then drop the inline
+        // style so a later light/dark switch still applies.
+        if (label)
+          gsap.to(label, {
+            color: getComputedStyle(button).color,
+            duration: 0.25,
+            delay: 0.15,
+            overwrite: true,
+            clearProps: "color",
+          });
       };
 
       button.addEventListener("mouseenter", onEnter);
@@ -103,7 +119,7 @@ const ColorFlairButton = () => {
       <a
         ref={buttonRef}
         href="#"
-        className="group relative inline-flex items-center overflow-hidden rounded-full border border-foreground px-8 py-4 text-lg font-medium text-foreground"
+        className="relative inline-flex items-center overflow-hidden rounded-full border border-foreground px-8 py-4 text-lg font-medium text-foreground"
       >
         {FLAIRS.map((f) => (
           <span
@@ -112,7 +128,7 @@ const ColorFlairButton = () => {
             style={{ width: f.size, backgroundColor: f.color }}
           />
         ))}
-        <span className="relative z-10 transition-colors duration-300 group-hover:text-black">
+        <span className="flair-label relative z-10">
           Visit the forum
         </span>
       </a>

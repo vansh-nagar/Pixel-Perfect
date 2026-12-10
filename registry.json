@@ -1514,37 +1514,6 @@
       ]
     },
     {
-      "name": "elevation-loader",
-      "description": "A drafting-table loader: an observatory elevation draws itself line by line while a red progress line fills to 100%, then splits open to reveal the finished drawing, with a crosshair that reads out pointer coordinates.",
-      "type": "registry:block",
-      "dependencies": [
-        "gsap"
-      ],
-      "files": [
-        {
-          "type": "registry:component",
-          "path": "registry/new-york/random/elevation-loader.tsx",
-          "target": "components/pixel-perfect/elevation-loader.tsx"
-        }
-      ]
-    },
-    {
-      "name": "icon-specimen",
-      "description": "A type-specimen wheel for icons: giant icons ride an arc with sheared neighbours cropped at the edges; wheel, drag, arrow keys or hovering the icon index below spin it.",
-      "type": "registry:block",
-      "dependencies": [
-        "@hugeicons/core-free-icons",
-        "@hugeicons/react"
-      ],
-      "files": [
-        {
-          "type": "registry:component",
-          "path": "registry/new-york/random/icon-specimen.tsx",
-          "target": "components/pixel-perfect/icon-specimen.tsx"
-        }
-      ]
-    },
-    {
       "name": "ink-trail-reveal",
       "description": "The cursor drags a fluid ink trail across a giant wordmark, and where the ink crosses the letters they flip to a photo.",
       "type": "registry:block",
@@ -1571,6 +1540,51 @@
           "type": "registry:component",
           "path": "registry/new-york/mouse-follower/fluid-smear.tsx",
           "target": "components/pixel-perfect/fluid-smear.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magic-sparkle-button",
+      "description": "A violet pill that sheds sparkles: glitter twinkles inside it, stars drift off its edge, hovering makes it shed faster and a click bursts it.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react",
+        "pixi.js"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/buttons/magic-sparkle-button.tsx",
+          "target": "components/pixel-perfect/magic-sparkle-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "black-hole",
+      "description": "A ray-marched black hole: light bends around the event horizon, lifting the far side of a violet accretion disk into a glowing arc, framed by slow orbit rings and drifting stars.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/black-hole.tsx",
+          "target": "components/pixel-perfect/black-hole.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-globe",
+      "description": "A dotted WebGL globe: land drawn as thousands of tiny instanced tiles over a faint graticule, slowly turning while city pins pop in as they rotate into view. Drag to spin.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react",
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/dot-globe.tsx",
+          "target": "components/pixel-perfect/dot-globe.tsx"
         }
       ]
     }

@@ -41,6 +41,7 @@ import RainbowGlowingButton from "../../../../registry/new-york/buttons/rainbow-
 import type { RainbowColors } from "../../../../registry/new-york/buttons/rainbow-glowing-button";
 import BevelButton from "../../../../registry/new-york/buttons/bevel-button";
 import SilverButton from "../../../../registry/new-york/buttons/silver-button";
+import MagicSparkleButton from "../../../../registry/new-york/buttons/magic-sparkle-button";
 import {
   Home, Heart, Star, Settings, Search, Bell, Camera, Music, type LucideIcon } from "lucide-react";
 
@@ -567,6 +568,24 @@ export const ButtonsArr = [
       "Frosted glass button with gradient border and 10 color variants.",
     component: <GlassButtonWrapper />,
     registryName: "glass-button",
+  },
+  {
+    name: "Magic Sparkle Button",
+    description: "A violet pill that sheds PixiJS sparkles; hover to shed faster, click to burst.",
+    component: <MagicSparkleButton />,
+    registryName: "magic-sparkle-button",
+  },
+  {
+    name: "Lava Button",
+    description: "Molten pill that sheds rising embers cooling from white-hot to red; click to erupt.",
+    component: <MagicSparkleButton mood="lava" />,
+    registryName: "magic-sparkle-button",
+  },
+  {
+    name: "Frost Button",
+    description: "Icy pill that drops swaying snowflakes and glints inside; click to shatter.",
+    component: <MagicSparkleButton mood="frost" />,
+    registryName: "magic-sparkle-button",
   },
 ];
 

@@ -8,8 +8,8 @@ import DriftSpiral from "../../../../registry/new-york/random/drift-spiral";
 import NameWheel from "../../../../registry/new-york/random/name-wheel";
 import InkRally from "../../../../registry/new-york/random/ink-rally";
 import PixelLens from "../../../../registry/new-york/random/pixel-lens";
-import ElevationLoader from "../../../../registry/new-york/random/elevation-loader";
-import IconSpecimen from "../../../../registry/new-york/random/icon-specimen";
+import BlackHole from "../../../../registry/new-york/random/black-hole";
+import DotGlobe from "../../../../registry/new-york/random/dot-globe";
 import { isDev } from "@/lib/dev-only";
 
 type RandomGridItem = {
@@ -79,18 +79,18 @@ export const RandomGridArr: RandomGridItem[] = [
     registryName: "pixel-lens",
   },
   {
-    name: "Elevation Loader",
+    name: "Black Hole",
     description:
-      "An observatory elevation plots itself line by line while a red progress line fills to 100%, then splits open onto the finished drawing; a crosshair reads out your coordinates.",
-    component: <ElevationLoader />,
-    registryName: "elevation-loader",
+      "A ray-marched black hole that bends its molten accretion disk into a glowing arc, ringed by drifting stars.",
+    component: <BlackHole />,
+    registryName: "black-hole",
   },
   {
-    name: "Icon Specimen",
+    name: "Dot Globe",
     description:
-      "A type-specimen wheel for icons: giant icons swing round an arc with sheared neighbours cropped at the edges; scroll, drag, arrow keys or scrub the icon index to spin it.",
-    component: <IconSpecimen />,
-    registryName: "icon-specimen",
+      "A dotted WebGL globe that slowly turns, popping city pins in as they face you. Drag to spin.",
+    component: <DotGlobe />,
+    registryName: "dot-globe",
   },
 ];
 

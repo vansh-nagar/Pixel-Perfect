@@ -9,6 +9,7 @@ import { baseMetadata, defaultViewport } from "@/lib/seo/metadata";
 import { jsonLdSchemas } from "@/lib/seo/schemas";
 import { StarSprite } from "@/components/mine/landing-page/star-border";
 import NoiseOverlay from "registry/new-york/backgrounds/noise-overlay";
+import { DevToolbar } from "@/components/providers/dev-toolbar";
 
 const DevTools =
   process.env.NODE_ENV === "development"
@@ -55,6 +56,7 @@ export default function RootLayout({
             {children}
             <Toaster />
             <DevTools />
+            <DevToolbar />
             <NoiseOverlay />
           </ThemeProvider>
           <Analytics />

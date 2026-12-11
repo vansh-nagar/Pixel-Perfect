@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import CopyDropdown from "../../copy-dropdown";
 import BorderDecorator from "./border-decorator";
+import FullscreenButton from "./fullscreen-button";
+import CardAnchor from "./card-anchor";
 
 /**
  * The one card frame every grid uses: dashed left/bottom edges, the top edge running
@@ -42,11 +44,13 @@ export function GridCard({
   return (
     <div
       data-card
+      id={registryName}
       className={cn(
-        "group relative flex aspect-square w-full items-center justify-center border-b border-l border-dashed",
+        "group relative flex aspect-square w-full items-center justify-center border-b border-l border-dashed scroll-mt-6 [&:fullscreen]:border-0 [&:fullscreen]:bg-background",
         className,
       )}
     >
+      <CardAnchor id={registryName} />
       <BorderDecorator notch guides={guides} spinOnHover={spinOnHover} />
 
       <div
@@ -83,6 +87,16 @@ export function GridCard({
             {description}
           </p>
         )}
+      </div>
+
+      <div className="absolute right-1.5 bottom-1.5 z-50">
+        <FullscreenButton
+          className={
+            bare
+              ? "border-white/50 bg-transparent text-white/80 hover:bg-white/15 hover:text-white"
+              : ""
+          }
+        />
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-40 grid h-full grid-cols-[1fr_auto] grid-rows-[auto_1fr] gap-2">

@@ -10,6 +10,9 @@ import InkRally from "../../../../registry/new-york/random/ink-rally";
 import PixelLens from "../../../../registry/new-york/random/pixel-lens";
 import BlackHole from "../../../../registry/new-york/random/black-hole";
 import DotGlobe from "../../../../registry/new-york/random/dot-globe";
+import PrismRing from "../../../../registry/new-york/random/prism-ring";
+import CubeField from "../../../../registry/new-york/random/cube-field";
+import NeonHarbor from "../../../../registry/new-york/random/neon-harbor";
 import { isDev } from "@/lib/dev-only";
 
 type RandomGridItem = {
@@ -17,6 +20,7 @@ type RandomGridItem = {
   description: string;
   component: ReactNode;
   registryName: string;
+  cardClassName?: string;
 };
 
 export const RandomGridArr: RandomGridItem[] = [
@@ -92,6 +96,27 @@ export const RandomGridArr: RandomGridItem[] = [
     component: <DotGlobe />,
     registryName: "dot-globe",
   },
+  {
+    name: "Prism Ring",
+    description:
+      "A slowly turning ring of image and video cards with a prism pass that splits moving edges into spectral streaks. Drag to spin it.",
+    component: <PrismRing />,
+    registryName: "prism-ring",
+  },
+  {
+    name: "Prism Field",
+    description:
+      "A still field of iridescent cubes in a prism gradient; click anywhere and they flip a full 360° in a staggered ripple from the click.",
+    component: <CubeField />,
+    registryName: "cube-field",
+  },
+  {
+    name: "Neon Harbor",
+    description:
+      "A pixel-art island city at sunset: neon towers flicker, helicopters sweep searchlights, cars loop the road with headlights, people stroll and boats trail wakes.",
+    component: <NeonHarbor />,
+    registryName: "neon-harbor",
+  },
 ];
 
 const RandomGrid = () => {
@@ -103,7 +128,7 @@ const RandomGrid = () => {
           name={item.name}
           description={item.description}
           registryName={item.registryName}
-          className="aspect-video sm:col-span-2"
+          className={item.cardClassName ?? "aspect-video sm:col-span-2"}
           fill
           bare
         >

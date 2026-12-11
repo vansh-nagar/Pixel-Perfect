@@ -49,6 +49,8 @@ const GRID_COMPONENTS: Record<string, ComponentType> = {
   "mouse-followers": lazyGrid(() => import("../grids/mouse-follower-grid")),
   random: lazyGrid(() => import("../grids/random-grid")),
   transitions: lazyGrid(() => import("../grids/transitions-grid")),
+  svg: lazyGrid(() => import("../grids/svg-grid")),
+  text: lazyGrid(() => import("../grids/text-grid")),
 };
 
 const navItems = BLOCK_CATEGORIES.map((category) => ({

@@ -1587,6 +1587,181 @@
           "target": "components/pixel-perfect/dot-globe.tsx"
         }
       ]
+    },
+    {
+      "name": "signal-grid",
+      "description": "A dot grid where signals wander from node to node, drawing their path as they go and lighting each dot they pass. Click any dot to send a new signal from it.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/svg/signal-grid.tsx",
+          "target": "components/pixel-perfect/signal-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prism-ring",
+      "description": "A slowly turning ring of image and video cards, rendered in WebGL with a prism pass that splits moving edges into spectral streaks. Drag to spin it.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/prism-ring.tsx",
+          "target": "components/pixel-perfect/prism-ring.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-text-reveal",
+      "description": "A paragraph that resolves out of coarse pixels line by line, then lights up word by word as you scroll.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/text/pixel-text-reveal.tsx",
+          "target": "components/pixel-perfect/pixel-text-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-swap-image",
+      "description": "Hover an image and it breaks into coarse pixels, swaps to a second image at the peak, then resolves back to sharp.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/transitions/pixel-swap-image.tsx",
+          "target": "components/pixel-perfect/pixel-swap-image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diamond-label-cursor",
+      "description": "A small rounded diamond that trails the cursor, tilts with vertical speed, and unfolds into a scrambling label over tagged items.",
+      "type": "registry:block",
+      "dependencies": [
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/diamond-label-cursor.tsx",
+          "target": "components/pixel-perfect/diamond-label-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kite-tail-cursor",
+      "description": "A kite tail of diamonds that whips after the cursor, each one turning to face its direction of travel.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/kite-tail-cursor.tsx",
+          "target": "components/pixel-perfect/kite-tail-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "snap-ring-cursor",
+      "description": "A springy ring that stretches along its velocity and snaps around whatever you hover, hugging its outline.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/mouse-follower/snap-ring-cursor.tsx",
+          "target": "components/pixel-perfect/snap-ring-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "band-glitch-text",
+      "description": "Display type that shatters into four horizontal bands on hover, each band jumping sideways a few times before settling back.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/text/band-glitch-text.tsx",
+          "target": "components/pixel-perfect/band-glitch-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-chart",
+      "description": "A dot-matrix growth chart: a rising trend lights up column by column across a faint dot grid, twinkles, then clears and redraws.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/svg/dot-matrix-chart.tsx",
+          "target": "components/pixel-perfect/dot-matrix-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "iso-brick-stack",
+      "description": "An isometric brick logo: baseplate studs pop up in a scatter, then bricks drop in and snap down with a squash, hold, and lift away to loop.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/svg/iso-brick-stack.tsx",
+          "target": "components/pixel-perfect/iso-brick-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cube-field",
+      "description": "A field of 3,000 instanced glossy cubes that ripple in from the centre, bob in a slow wave and sink into a soft trench that trails the cursor on a spring.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/cube-field.tsx",
+          "target": "components/pixel-perfect/cube-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-matrix-icons",
+      "description": "A set of 24 dot-matrix icons on a 5×5 grid: each rests as a dim glyph and comes alive in colour, looping continuously while hovered or focused (radar, scan, route, pulse, loader, heartbeat, equalizer, rain, check, terminal and more).",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/svg/dot-matrix-icons.tsx",
+          "target": "components/pixel-perfect/dot-matrix-icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "neon-harbor",
+      "description": "A pixel-art isometric island at sunset: neon towers with flickering windows, helicopters sweeping searchlights (one follows the cursor), cars with headlights circling the island road, people strolling the promenade, boats trailing wakes, palms, and a turning Ferris wheel — rendered into a tiny depth-buffered pixel canvas and scaled up crisp.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/neon-harbor.tsx",
+          "target": "components/pixel-perfect/neon-harbor.tsx"
+        }
+      ]
     }
   ]
 }

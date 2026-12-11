@@ -91,7 +91,22 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
       "Page and element transitions for React — reveals, wipes and handoffs between states, built with GSAP and Motion. Copy the source and drop it into your app.",
     source: { type: "registry", folder: "transitions" },
   },
-
+  {
+    slug: "svg",
+    name: "SVG Animations",
+    title: "SVG Animation Components",
+    description:
+      "Animated SVG components for React — drawn paths, wandering signals and living diagrams built from plain SVG. Copy the source and drop it into your app.",
+    source: { type: "registry", folder: "svg" },
+  },
+  {
+    slug: "text",
+    name: "Text Animations",
+    title: "Text Animation Components",
+    description:
+      "Animated text components for React — pixel reveals, scroll-lit paragraphs and kinetic type. Copy the source and drop it into your app.",
+    source: { type: "registry", folder: "text" },
+  },
 ];
 
 export const CATEGORY_SLUGS = BLOCK_CATEGORIES.map((c) => c.slug);

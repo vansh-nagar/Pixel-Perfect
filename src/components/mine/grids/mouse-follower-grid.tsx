@@ -11,10 +11,33 @@ import MotionTrailClassic from "../../../../registry/new-york/mouse-follower/mot
 import TypeLensFollower from "../../../../registry/new-york/mouse-follower/type-lens-follower";
 import InkTrailReveal from "../../../../registry/new-york/mouse-follower/ink-trail-reveal";
 import FluidSmear from "../../../../registry/new-york/mouse-follower/fluid-smear";
-import IconFall from "@/components/rune-landing/icon-fall";
+import DiamondLabelCursor from "../../../../registry/new-york/mouse-follower/diamond-label-cursor";
+import SnapRingCursor from "../../../../registry/new-york/mouse-follower/snap-ring-cursor";
+import KiteTailCursor from "../../../../registry/new-york/mouse-follower/kite-tail-cursor";
 import { useInfiniteItems } from "@/hooks/use-infinite-items";
 
 export const MouseFollowerArr = [
+  {
+    name: "Diamond Label Cursor",
+    description:
+      "A rounded diamond trails the cursor and tilts with speed; over a project it unrotates into a pill and scrambles in a label.",
+    component: <DiamondLabelCursor />,
+    registryName: "diamond-label-cursor",
+  },
+  {
+    name: "Snap Ring Cursor",
+    description:
+      "A springy ring stretches along its velocity and snaps around each nav word, hugging its outline.",
+    component: <SnapRingCursor />,
+    registryName: "snap-ring-cursor",
+  },
+  {
+    name: "Kite Tail Cursor",
+    description:
+      "A tail of diamonds whips after the cursor, each one turning to face its direction of travel.",
+    component: <KiteTailCursor />,
+    registryName: "kite-tail-cursor",
+  },
   {
     name: "Pixel Displace Field",
     description:
@@ -49,12 +72,6 @@ export const MouseFollowerArr = [
       "Images appear at the cursor, glide to it, then scale and fade out. (GSAP)",
     component: <MotionTrailClassic />,
     registryName: "motion-trail-classic",
-  },
-  {
-    name: "Icon Fall",
-    description: "Icon trail mouse follower using GSAP.",
-    component: <IconFall />,
-    registryName: "mouse-follower-2",
   },
   {
     name: "Dither Cursor Trail",

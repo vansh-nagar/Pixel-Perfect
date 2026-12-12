@@ -1777,6 +1777,213 @@
           "target": "components/pixel-perfect/skyhold-isles.tsx"
         }
       ]
+    },
+    {
+      "name": "game-icons",
+      "description": "Illustrated SVG game icons with editable size, accessible labels and no image assets.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-button",
+      "description": "Chunky beveled game button with five colors, three sizes and native button props.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-toggle",
+      "description": "Keyboard-accessible game switch with controlled and uncontrolled state.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-toggle.tsx",
+          "target": "components/pixel-perfect/game-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-dropdown",
+      "description": "Game dropdown with illustrated options and keyboard navigation.",
+      "type": "registry:block",
+      "dependencies": [
+        "@radix-ui/react-select"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-dropdown.tsx",
+          "target": "components/pixel-perfect/game-dropdown.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-resource",
+      "description": "Game currency counter with an optional accessible add-resource action.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-resource.tsx",
+          "target": "components/pixel-perfect/game-resource.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-progress",
+      "description": "Labeled game progress meter for health, experience, mana and energy.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-progress.tsx",
+          "target": "components/pixel-perfect/game-progress.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-inventory",
+      "description": "Interactive inventory slot with item count, rarity and selected state.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-inventory.tsx",
+          "target": "components/pixel-perfect/game-inventory.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-quest",
+      "description": "Quest reward card with progress, reward amount and a claim action.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-quest.tsx",
+          "target": "components/pixel-perfect/game-quest.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-player",
+      "description": "Player HUD with an illustrated avatar, level badge, rank and experience meter.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-player.tsx",
+          "target": "components/pixel-perfect/game-player.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "game-settings",
+      "description": "Game audio settings with independent switches and a native volume slider.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-settings.tsx",
+          "target": "components/pixel-perfect/game-settings.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-icons.tsx",
+          "target": "components/pixel-perfect/game-icons.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-button.tsx",
+          "target": "components/pixel-perfect/game-button.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/game-ui/game-toggle.tsx",
+          "target": "components/pixel-perfect/game-toggle.tsx"
+        }
+      ]
     }
   ]
 }

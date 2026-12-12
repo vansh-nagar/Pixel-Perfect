@@ -62,7 +62,8 @@ export default function CopyDropdown({
   const handleCopyCode = async () => {
     setCopyingCode(true);
     try {
-      const res = await fetch(`${BASE_URL}/${registryName}.json`);
+      const res = await fetch(`/r/${registryName}.json`);
+      if (!res.ok) throw new Error("Source code unavailable");
       const data = await res.json();
       const code: string = data.files?.[0]?.content ?? "";
       if (!code) {

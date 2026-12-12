@@ -36,6 +36,14 @@ export const BLOCK_CATEGORIES: BlockCategory[] = [
     source: { type: "registry", folder: "buttons" },
   },
   {
+    slug: "game-ui",
+    name: "Game UI",
+    title: "Game UI Components for React",
+    description:
+      "Copy-paste game UI components: colorful buttons, dropdowns, illustrated icons, resource counters, progress bars, inventory slots, settings and quest cards.",
+    source: { type: "registry", folder: "game-ui" },
+  },
+  {
     slug: "motion",
     name: "Motion Animations",
     title: "Framer Motion Components",

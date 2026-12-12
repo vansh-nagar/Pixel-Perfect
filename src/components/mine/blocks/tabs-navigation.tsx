@@ -41,6 +41,7 @@ const lazyGrid = (loader: () => Promise<{ default: ComponentType }>) =>
 // Labels/slugs live in BLOCK_CATEGORIES (shared with routes + sitemap); only the
 // grid loaders stay here so the imports remain statically analyzable.
 const GRID_COMPONENTS: Record<string, ComponentType> = {
+  "game-ui": lazyGrid(() => import("../grids/game-ui-grid")),
   buttons: lazyGrid(() => import("../grids/button-grid")),
   motion: lazyGrid(() => import("../grids/motion-animations-grid")),
   gsap: lazyGrid(() => import("../grids/gsap-grid")),

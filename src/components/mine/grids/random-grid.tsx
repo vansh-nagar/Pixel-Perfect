@@ -13,6 +13,7 @@ import DotGlobe from "../../../../registry/new-york/random/dot-globe";
 import PrismRing from "../../../../registry/new-york/random/prism-ring";
 import CubeField from "../../../../registry/new-york/random/cube-field";
 import NeonHarbor from "../../../../registry/new-york/random/neon-harbor";
+import SkyholdIsles from "../../../../registry/new-york/random/skyhold-isles";
 import { isDev } from "@/lib/dev-only";
 
 type RandomGridItem = {
@@ -116,6 +117,17 @@ export const RandomGridArr: RandomGridItem[] = [
       "A pixel-art island city at sunset: neon towers flicker, helicopters sweep searchlights, cars loop the road with headlights, people stroll and boats trail wakes.",
     component: <NeonHarbor />,
     registryName: "neon-harbor",
+  },
+  {
+    name: "Skyhold Isles",
+    description: "Build a floating village, train a squad and raid rival islands in 3D.",
+    component: (
+      <div className="absolute inset-0 bg-gradient-to-b from-[#459ce9] to-[#284f83] pt-11 pb-12">
+        <SkyholdIsles />
+      </div>
+    ),
+    registryName: "skyhold-isles",
+    cardClassName: "aspect-[3/5] sm:col-span-2 sm:aspect-[5/4] lg:aspect-[16/10]",
   },
 ];
 

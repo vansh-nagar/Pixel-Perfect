@@ -1762,6 +1762,21 @@
           "target": "components/pixel-perfect/neon-harbor.tsx"
         }
       ]
+    },
+    {
+      "name": "skyhold-isles",
+      "description": "Build a floating village, train a squad and raid rival islands in 3D.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/skyhold-isles.tsx",
+          "target": "components/pixel-perfect/skyhold-isles.tsx"
+        }
+      ]
     }
   ]
 }

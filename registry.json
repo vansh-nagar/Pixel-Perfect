@@ -1984,6 +1984,21 @@
           "target": "components/pixel-perfect/game-toggle.tsx"
         }
       ]
+    },
+    {
+      "name": "traffic-poster",
+      "description": "A 3D traffic poster with four interactive neon signals. Drag to rotate, tap to toggle each light, and scroll after focusing to zoom.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/traffic-poster.tsx",
+          "target": "components/pixel-perfect/traffic-poster.tsx"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,7 @@
 "use client";
 import { GridCard, GridShell } from "./_shared/grid-card";
 import { type ReactNode } from "react";
+import TrafficPoster from "../../../../registry/new-york/random/traffic-poster";
 import PostageStamp from "../../../../registry/new-york/random/postage-stamp";
 import PhoneShowcase from "../../../../registry/new-york/random/phone-showcase";
 import ShelfGallery from "../../../../registry/new-york/random/shelf-gallery";
@@ -25,6 +26,13 @@ type RandomGridItem = {
 };
 
 export const RandomGridArr: RandomGridItem[] = [
+  {
+    name: "Traffic Poster",
+    description: "Drag the striped pole to rotate it and tap each neon signal to toggle its light.",
+    component: <TrafficPoster />,
+    registryName: "traffic-poster",
+    cardClassName: "aspect-[3/4] sm:col-span-2 sm:aspect-auto sm:h-[85svh]",
+  },
   {
     name: "Postage Stamps",
     description:

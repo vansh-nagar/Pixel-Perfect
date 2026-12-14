@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 /**
  * Agentation visual-feedback toolbar — development only.
@@ -14,6 +15,8 @@ const Agentation = dynamic(() => import("agentation").then((m) => m.Agentation),
 });
 
 export function DevToolbar() {
-  if (process.env.NODE_ENV !== "development") return null;
+  const pathname = usePathname();
+  // The floating toolbar covers the accelerator on small screens.
+  if (process.env.NODE_ENV !== "development" || pathname === "/formula" || pathname === "/night-drive") return null;
   return <Agentation />;
 }

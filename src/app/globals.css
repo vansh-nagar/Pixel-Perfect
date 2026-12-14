@@ -293,3 +293,7 @@ body::-webkit-scrollbar,
     var(--animation-direction, forwards) linear infinite;
 }
 
+/* The standalone Porsche view uses the light and texture from the street render. */
+body:has(#night-drive-page) .noise-grain {
+  display: none;
+}

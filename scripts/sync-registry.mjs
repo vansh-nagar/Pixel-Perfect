@@ -121,11 +121,16 @@ function sync({ build = true, quiet = false, pruneMissing = false } = {}) {
   }
 
   const files = walk(COMPONENTS_DIR);
+  // A multi-file block can own private modules alongside its entry point.
+  const bundledFiles = new Set(
+    registry.items.flatMap((item) => item.files?.slice(1).map((file) => file.path) ?? []),
+  );
   let added = 0;
   let updated = 0;
 
   for (const file of files) {
     const rel = path.relative(ROOT, file).replace(/\\/g, "/");
+    if (bundledFiles.has(rel) && !registry.items.some((item) => item.files?.[0]?.path === rel)) continue;
     const base = path.basename(file, path.extname(file));
     const name = NAME_OVERRIDES[base] ?? base;
     const content = fs.readFileSync(file, "utf8");

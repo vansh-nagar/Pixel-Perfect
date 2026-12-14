@@ -3,6 +3,7 @@ import { GridCard, GridShell } from "./_shared/grid-card";
 import { type ReactNode } from "react";
 import PixelTextReveal from "../../../../registry/new-york/text/pixel-text-reveal";
 import BandGlitchText from "../../../../registry/new-york/text/band-glitch-text";
+import LineWipeText from "../../../../registry/new-york/text/line-wipe-text";
 
 type TextGridItem = {
   name: string;
@@ -27,6 +28,13 @@ export const TextGridArr: TextGridItem[] = [
       "Hover a word and it splits into four horizontal bands that jump sideways a few times, then settle back.",
     component: <BandGlitchText />,
     registryName: "band-glitch-text",
+  },
+  {
+    name: "Line Wipe Text",
+    description:
+      "A paragraph inks in line by line, a thin blue edge running ahead of each wipe as it scrolls into view. Click to replay.",
+    component: <LineWipeText />,
+    registryName: "line-wipe-text",
   },
 ];
 

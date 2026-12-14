@@ -14,7 +14,11 @@ import DotGlobe from "../../../../registry/new-york/random/dot-globe";
 import PrismRing from "../../../../registry/new-york/random/prism-ring";
 import CubeField from "../../../../registry/new-york/random/cube-field";
 import NeonHarbor from "../../../../registry/new-york/random/neon-harbor";
+import NightDrive from "registry/new-york/random/night-drive";
+import Slipstream from "registry/new-york/random/slipstream/slipstream";
 import SkyholdIsles from "../../../../registry/new-york/random/skyhold-isles";
+import FlightGlobe from "../../../../registry/new-york/random/flight-globe";
+import ParticleWordmark from "../../../../registry/new-york/random/particle-wordmark";
 import { isDev } from "@/lib/dev-only";
 
 type RandomGridItem = {
@@ -26,6 +30,29 @@ type RandomGridItem = {
 };
 
 export const RandomGridArr: RandomGridItem[] = [
+  {
+    name: "Night Drive",
+    description: "Drive a classic 911 with WASD or the arrow keys.",
+    component: (
+      <NightDrive
+        assets="/playground/night-drive"
+        viewHref="/night-drive"
+      />
+    ),
+    registryName: "night-drive",
+    cardClassName: "aspect-[9/16] sm:col-span-2 sm:aspect-auto sm:h-[85svh]",
+  },
+  {
+    name: "Slipstream",
+    description: "Race seven rivals over three laps of a pixelated 3D circuit from the cockpit.",
+    component: (
+      <div className="absolute inset-0 bg-gradient-to-b from-[#333080] to-[#100e20] pt-11 pb-12">
+        <Slipstream embedded />
+      </div>
+    ),
+    registryName: "slipstream",
+    cardClassName: "aspect-[3/5] sm:col-span-2 sm:aspect-[5/4] lg:aspect-[16/10] min-h-[420px]",
+  },
   {
     name: "Traffic Poster",
     description: "Drag the striped pole to rotate it and tap each neon signal to toggle its light.",
@@ -136,6 +163,20 @@ export const RandomGridArr: RandomGridItem[] = [
     ),
     registryName: "skyhold-isles",
     cardClassName: "aspect-[3/5] sm:col-span-2 sm:aspect-[5/4] lg:aspect-[16/10]",
+  },
+  {
+    name: "Flight Globe",
+    description:
+      "A dotted night globe with an orange and blue rim: flight arcs sweep between country pins that pulse on arrival, and labels fade in as they turn toward you. Drag to spin.",
+    component: <FlightGlobe />,
+    registryName: "flight-globe",
+  },
+  {
+    name: "Particle Wordmark",
+    description:
+      "A wordmark printed as a grid of dots that fly in and spring into the letters, then scatter from the cursor and drift back.",
+    component: <ParticleWordmark />,
+    registryName: "particle-wordmark",
   },
 ];
 

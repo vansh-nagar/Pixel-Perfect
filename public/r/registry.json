@@ -1764,6 +1764,49 @@
       ]
     },
     {
+      "name": "flight-globe",
+      "description": "A night-side dotted globe with a molten orange and electric blue rim: coastlines traced in bright dots over a hex-packed land fill, orange flight arcs sweeping between country pins that pulse when a route lands, and labels that fade in as each country turns to face you. Drag to spin.",
+      "type": "registry:block",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/flight-globe.tsx",
+          "target": "components/pixel-perfect/flight-globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "particle-wordmark",
+      "description": "A wordmark printed as a grid of dots: the dots fly in from random spots and spring into the letters, then scatter away from the cursor and drift back home.",
+      "type": "registry:block",
+      "dependencies": [],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/particle-wordmark.tsx",
+          "target": "components/pixel-perfect/particle-wordmark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-wipe-text",
+      "description": "A paragraph that writes itself in line by line: each line is a clipped gradient whose ink wipes left to right behind a thin blue leading edge, staggered down the block when it scrolls into view. Click to replay.",
+      "type": "registry:block",
+      "dependencies": [
+        "gsap"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/text/line-wipe-text.tsx",
+          "target": "components/pixel-perfect/line-wipe-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "skyhold-isles",
       "description": "Build a floating village, train a squad and raid rival islands in 3D.",
       "type": "registry:block",
@@ -1982,6 +2025,78 @@
           "type": "registry:component",
           "path": "registry/new-york/game-ui/game-toggle.tsx",
           "target": "components/pixel-perfect/game-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slipstream",
+      "description": "Race seven rivals over three laps of a pixelated 3D circuit from the cockpit.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react",
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/slipstream/slipstream.tsx",
+          "target": "components/pixel-perfect/slipstream/slipstream.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/slipstream/circuit.ts",
+          "target": "components/pixel-perfect/slipstream/circuit.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/slipstream/world.ts",
+          "target": "components/pixel-perfect/slipstream/world.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/slipstream/pixels.ts",
+          "target": "components/pixel-perfect/slipstream/pixels.ts"
+        },
+        {
+          "type": "registry:file",
+          "path": "registry/new-york/random/slipstream/race.module.css",
+          "target": "components/pixel-perfect/slipstream/race.module.css"
+        }
+      ]
+    },
+    {
+      "name": "pixel-perfect-motion",
+      "description": "An animated cloud and Pixel Perfect logo on a vintage CRT with floating resin badges.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/transitions/pixel-perfect-motion.tsx",
+          "target": "components/pixel-perfect/pixel-perfect-motion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-drive",
+      "description": "Take the wheel of a classic 911 during a looping, lantern-lit night drive.",
+      "type": "registry:block",
+      "dependencies": [
+        "lucide-react",
+        "three"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/night-drive.tsx",
+          "target": "components/pixel-perfect/night-drive.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "registry/new-york/random/night-drive-scene.ts",
+          "target": "components/pixel-perfect/night-drive-scene.ts"
         }
       ]
     },

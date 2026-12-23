@@ -32,7 +32,7 @@ type RandomGridItem = {
 export const RandomGridArr: RandomGridItem[] = [
   {
     name: "Night Drive",
-    description: "Drive a classic 911 with WASD or the arrow keys.",
+    description: "Drive a classic 911 with WASD or the arrow keys. Hold Shift to boost, or type a speed.",
     component: (
       <NightDrive
         assets="/playground/night-drive"

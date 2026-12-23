@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ArrowUp,
   ArrowDown,
+  Zap,
 } from "lucide-react";
 import { createScene, Drive, type Action } from "./night-drive-scene";
 
@@ -23,12 +24,15 @@ const keys: Record<string, Action> = {
   KeyD: "right",
   KeyW: "gas",
   KeyS: "brake",
+  ShiftLeft: "boost",
+  ShiftRight: "boost",
 };
 const actions = [
   ["left", ChevronLeft, "Steer left (A)"],
   ["right", ChevronRight, "Steer right (D)"],
   ["brake", ArrowDown, "Brake or hold to reverse (S)"],
   ["gas", ArrowUp, "Accelerate (W)"],
+  ["boost", Zap, "Boost (hold Shift)"],
 ] as const;
 
 /** Take the wheel of a classic 911 during a looping, lantern-lit night drive. */
@@ -39,7 +43,9 @@ export default function NightDrive({
   assets?: string;
   viewHref?: string;
 }) {
-  const meter = useRef<HTMLSpanElement>(null);
+  const meter = useRef<HTMLInputElement>(null);
+  const typed = useRef(false);
+  const hold = useRef<(kmh: number) => void>(() => {});
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<HTMLAudioElement>(null);
@@ -75,6 +81,9 @@ export default function NightDrive({
     const held = inputs.current;
     const drive = new Drive();
     const active = new Set<Action>();
+    hold.current = (kmh) => {
+      drive.target = kmh / 3.6;
+    };
     let scene: Awaited<ReturnType<typeof createScene>> | undefined;
     let visible = false,
       alive = true,
@@ -89,15 +98,20 @@ export default function NightDrive({
       drive.update(dt, active, driving.current);
       scene!.draw(drive);
       const speed = Math.abs(drive.speed);
-      if (meter.current) {
+      if (meter.current && document.activeElement !== meter.current) {
         const reading =
           (drive.speed < -0.15 ? "R " : "") + Math.round(speed * 3.6);
-        if (meter.current.textContent !== reading)
-          meter.current.textContent = reading;
+        if (meter.current.value !== reading) meter.current.value = reading;
       }
       if (!sound.paused) {
+        // Pitch climbs with speed, then ever more slowly past 54 km/h.
+        const revs =
+          speed < 15 ? speed * 0.08 : 1.2 + 0.25 * Math.log2(speed / 15);
         const rate =
-          0.81 + Math.min(1.21, speed * 0.08) + (active.has("gas") ? 0.11 : 0);
+          0.81 +
+          Math.min(3, revs) +
+          (active.has("gas") ? 0.11 : 0) +
+          drive.boost * 0.3;
         if (Math.abs(sound.playbackRate - rate) > 0.015)
           sound.playbackRate = rate;
       }
@@ -143,6 +157,7 @@ export default function NightDrive({
       sync();
     }
     function keyDown(e: KeyboardEvent) {
+      if (e.target === meter.current) return;
       const action = keys[e.code];
       if (!action || !scene || !visible || e.metaKey || e.ctrlKey || e.altKey)
         return;
@@ -220,7 +235,7 @@ export default function NightDrive({
         width={720}
         height={1280}
         className={`block size-full object-contain ${status !== "ready" ? "opacity-0" : ""}`}
-        aria-label="A 3D Porsche 911 driving past lantern-lit shopfronts. Steer with A and D, accelerate with W and brake with S, or use arrow keys."
+        aria-label="A 3D Porsche 911 driving past lantern-lit shopfronts. Steer with A and D, accelerate with W and brake with S, or use arrow keys. Hold Shift to boost."
       />
       <audio
         ref={engine}
@@ -307,13 +322,43 @@ export default function NightDrive({
         <div
           className={`@container absolute flex w-full max-w-[540px] gap-1.5 px-2 ${viewHref ? "bottom-14" : "bottom-[max(1.5rem,env(safe-area-inset-bottom))]"}`}
         >
-          <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-1/2 rounded-xl bg-black/60 px-2.5 py-1.5 text-center leading-none backdrop-blur-sm">
-            <span
+          <label
+            title="Type a speed"
+            className="absolute left-1/2 top-1/2 -translate-1/2 cursor-text rounded-xl bg-black/60 px-2 py-1.5 text-center leading-none backdrop-blur-sm hover:bg-black/80 has-focus:bg-black/80 has-focus:outline-2 has-focus:outline-white"
+          >
+            <input
               ref={meter}
-              className="block text-lg leading-5 font-medium tabular-nums"
+              type="text"
+              inputMode="numeric"
+              enterKeyHint="go"
+              autoComplete="off"
+              maxLength={6}
+              aria-label="Speed in km/h. Type a number to hold that speed."
+              className="block w-[6ch] bg-transparent text-center text-lg leading-5 font-medium tabular-nums outline-none select-text"
+              onFocus={(e) => {
+                typed.current = false;
+                e.currentTarget.select();
+              }}
+              onChange={(e) => {
+                typed.current = true;
+                e.currentTarget.value = e.currentTarget.value.replace(
+                  /\D/g,
+                  "",
+                );
+              }}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" && e.key !== "Escape") return;
+                if (e.key === "Escape") typed.current = false;
+                host.current?.focus({ preventScroll: true });
+              }}
+              onBlur={(e) => {
+                if (!typed.current || !e.currentTarget.value) return;
+                hold.current(Number(e.currentTarget.value));
+                if (paused.current) play(true);
+              }}
             />
             <span className="text-[10px] text-white/75">km/h</span>
-          </div>
+          </label>
           {actions.map(([action, Icon, label]) => (
             <button
               key={action}
@@ -340,9 +385,15 @@ export default function NightDrive({
                 }
               }}
               onKeyUp={(e) => inputs.current.delete(e.code)}
-              className={`grid size-[clamp(2.75rem,14cqw,3.5rem)] cursor-pointer touch-none place-items-center rounded-2xl border border-white/30 bg-black/50 text-white backdrop-blur-md active:scale-95 active:bg-white/90 active:text-black ${action === "brake" ? "ml-auto" : ""}`}
+              className={`flex cursor-pointer touch-none items-center justify-center gap-1.5 rounded-2xl border border-white/30 bg-black/50 text-sm font-medium text-white backdrop-blur-md active:scale-95 active:bg-white/90 active:text-black ${action === "boost" ? "absolute right-2 bottom-full mb-1.5 h-11 w-[calc(2*clamp(2.75rem,14cqw,3.5rem)+0.375rem)]" : "size-[clamp(2.75rem,14cqw,3.5rem)]"} ${action === "brake" ? "ml-auto" : ""}`}
             >
-              <Icon size={24} />
+              {action === "boost" ? (
+                <>
+                  <Icon size={16} fill="currentColor" /> Boost
+                </>
+              ) : (
+                <Icon size={24} />
+              )}
             </button>
           ))}
         </div>

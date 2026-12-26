@@ -309,8 +309,8 @@ const badges = [
 ];
 
 export default function PixelPerfectMotion({
-  materials = "https://www.pixel-perfect.space/transitions/pixel-perfect-motion/materials.webp",
-  studioPath = "https://www.pixel-perfect.space/transitions/pixel-perfect-motion",
+  materials = "https://pixel-perfect-01.vercel.app/transitions/pixel-perfect-motion/materials.webp",
+  studioPath = "https://pixel-perfect-01.vercel.app/transitions/pixel-perfect-motion",
   wordmarkPath,
 }: {
   /** Directory containing the monitor and badge renders. */

@@ -4,7 +4,7 @@
   "description": "Iterated sine domain-warping melts the plane into a wobbling 70s lava haze.",
   "dependencies": [],
   "registryDependencies": [
-    "https://www.pixel-perfect.space/r/shader-canvas.json"
+    "https://pixel-perfect-01.vercel.app/r/shader-canvas.json"
   ],
   "files": [
     {

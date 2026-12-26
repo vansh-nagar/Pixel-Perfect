@@ -4,7 +4,7 @@
   "description": "Eight-fold mirrored noise that slowly rotates through the spectrum.",
   "dependencies": [],
   "registryDependencies": [
-    "https://www.pixel-perfect.space/r/shader-canvas.json"
+    "https://pixel-perfect-01.vercel.app/r/shader-canvas.json"
   ],
   "files": [
     {

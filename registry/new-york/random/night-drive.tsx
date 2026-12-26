@@ -37,7 +37,7 @@ const actions = [
 
 /** Take the wheel of a classic 911 during a looping, lantern-lit night drive. */
 export default function NightDrive({
-  assets = "https://www.pixel-perfect.space/playground/night-drive",
+  assets = "https://pixel-perfect-01.vercel.app/playground/night-drive",
   viewHref,
 }: {
   assets?: string;

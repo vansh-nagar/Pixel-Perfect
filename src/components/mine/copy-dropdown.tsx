@@ -12,7 +12,7 @@ import { Copy, Check, Code2, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-const BASE_URL = "https://www.pixel-perfect.space/r";
+const BASE_URL = "https://pixel-perfect-01.vercel.app/r";
 
 type PackageManager = {
   name: string;

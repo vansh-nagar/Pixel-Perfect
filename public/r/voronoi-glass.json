@@ -4,7 +4,7 @@
   "description": "Animated stained-glass voronoi cells with dark grout lines and a soft glow at every border.",
   "dependencies": [],
   "registryDependencies": [
-    "https://www.pixel-perfect.space/r/shader-canvas.json"
+    "https://pixel-perfect-01.vercel.app/r/shader-canvas.json"
   ],
   "files": [
     {

@@ -1,7 +1,7 @@
 export const SEO_CONSTANTS = {
   siteUrl:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://www.pixel-perfect.space",
+    "https://pixel-perfect-01.vercel.app",
   siteName: "Pixel Perfect UI",
   defaultTitle: "Pixel Perfect UI — Lightweight UI Library for React",
   titleTemplate: "%s | Pixel Perfect UI",

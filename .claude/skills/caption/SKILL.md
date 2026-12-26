@@ -75,10 +75,10 @@ Read the source. Find the one thing a viewer notices in the first second
 Motion, WebGL, SVG). Check whether it is in the registry: if so it installs with
 
 ```
-npx shadcn@latest add https://www.pixel-perfect.space/r/<registry-name>.json
+npx shadcn@latest add https://pixel-perfect-01.vercel.app/r/<registry-name>.json
 ```
 
-and the site is https://www.pixel-perfect.space.
+and the site is https://pixel-perfect-01.vercel.app.
 
 ## Vansh's own winners
 
